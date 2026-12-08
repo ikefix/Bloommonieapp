@@ -21,7 +21,13 @@
     <div class="layout-wrapper" id="app">
         @include('includes.managersidebar')
 
+
         <main class="py-4">
+        
+            @include('includes.expired_alert')
+            @include('includes.free_limit')
+
+            
             @yield('managercontent')
         </main>
     </div>    

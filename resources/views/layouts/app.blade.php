@@ -19,7 +19,14 @@
     <div id="app">
         @include('includes.nav')
 
+        
+
         <main class="py-4">
+            
+            @include('includes.expired_alert')
+            @include('includes.free_limit')
+
+
             @yield('content')
         </main>
     </div>
