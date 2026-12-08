@@ -43,6 +43,13 @@
         </div>
     @endforeach
 
-    <a href="{{ url('/pricing') }}" style="margin-left:auto;">Upgrade</a>
+    <a href="{{ url('/pricing') }}"
+        style="margin-left:auto; display:inline-block; padding:10px 24px; border-radius:30px;
+            background:linear-gradient(135deg, #b91c1c, #ea580c); color:#fff; font-weight:bold;
+            text-decoration:none; box-shadow:0 6px 16px rgba(220,38,38,.35); transition:.2s;"
+        onmouseover="this.style.transform='translateY(-2px)'"
+        onmouseout="this.style.transform='none'">
+        🚀 Renew Now
+    </a>
 </div>
 @endif
