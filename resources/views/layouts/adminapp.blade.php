@@ -99,9 +99,9 @@
 
         </div>
 
-        @include('includes.free_limit')
 
         @endif
+        @include('includes.free_limit')
 
            @if (session('error'))
             <div class="alert alert-danger">{{ session('error') }}</div>
