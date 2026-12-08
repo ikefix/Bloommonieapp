@@ -99,6 +99,8 @@
 
         </div>
 
+        @include('includes.free_limit')
+
         @endif
 
            @if (session('error'))
