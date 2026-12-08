@@ -43,7 +43,7 @@ class ProductsImport implements ToCollection, WithHeadingRow
                     'shop_id' => $shop->id,
                 ],
                 [
-                    'price' => $row['price'] ?? 0,
+                    'price' => $row['selling_price'] ?? 0,
                     'cost_price' => $row['cost_price'] ?? 0,
                     'stock_quantity' => $row['stock_quantity'] ?? 0,
                     'stock_limit' => $row['stock_limit'] ?? 0,

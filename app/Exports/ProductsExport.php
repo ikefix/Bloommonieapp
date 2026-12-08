@@ -12,14 +12,14 @@ class ProductsExport implements FromCollection, WithHeadings
     {
         return Product::with('category', 'shop')->get()->map(function($product){
             return [
-                'Name' => $product->name,
-                'Category' => $product->category->name ?? 'N/A',
-                'Selling Price' => $product->price,
-                'Cost Price' => $product->cost_price,
-                'Stock Quantity' => $product->stock_quantity,
-                'Stock Limit' => $product->stock_limit,
-                'Shop' => $product->shop->name ?? 'N/A',
-                'Barcode' => $product->barcode ?? 'N/A',
+                'name' => $product->name,
+                'barcode' => $product->barcode ?? 'N/A',
+                'price' => $product->price,
+                'cost_price' => $product->cost_price,
+                'stock_quantity' => $product->stock_quantity,
+                'stock_limit' => $product->stock_limit,
+                'category' => $product->category->name ?? 'N/A',
+                'shop' => $product->shop->name ?? 'N/A',
             ];
         });
     }
@@ -27,14 +27,14 @@ class ProductsExport implements FromCollection, WithHeadings
     public function headings(): array
     {
         return [
-            'Name',
-            'Category',
-            'Selling Price',
-            'Cost Price',
-            'Stock Quantity',
-            'Stock Limit',
-            'Shop',
-            'Barcode'
+            'name',
+            'barcode',
+            'price',
+            'cost_price',
+            'stock_quantity',
+            'stock_limit',
+            'category',
+            'shop'
         ];
     }
 }
