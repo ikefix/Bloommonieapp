@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PlanAccessController extends Controller
 {
@@ -29,28 +31,57 @@ class PlanAccessController extends Controller
             'limits' => [
                 'stores' => $this->getStoresLimit($user),
             ],
+
+            'free_mode' => $this->getFreeMode($user),
         ]);
     }
 
-    /**
-     * Get the user's store limit.
-     *
-     * This uses the existing canCreateMoreStores()
-     * method as the authority for whether another
-     * shop can be created.
-     */
     private function getStoresLimit($user)
     {
-        /*
-         * If your application already has a direct
-         * method/property for the store limit, use it here.
-         *
-         * For now, return null because the actual
-         * permission is already enforced by:
-         *
-         * $user->canCreateMoreStores()
-         */
+        // enforced by $user->canCreateMoreStores()
         return null;
     }
-}
 
+    /**
+     * Expiry status and what is left today.
+     */
+    private function getFreeMode($user)
+    {
+        $owner = $user->owner_id
+            ? (User::find($user->owner_id) ?? $user)
+            : $user;
+
+        $expired = $user->role !== 'superadmin'
+            && $owner->plan_end
+            && now()->greaterThan($owner->plan_end);
+
+        if (!$expired) {
+            return ['expired' => false, 'usage' => []];
+        }
+
+        // keep these numbers the same as in web.php and api.php
+        $limits = [
+            'sales' => 10,
+            'products' => 3,
+            'customers' => 3,
+            'expenses' => 3,
+            'invoices' => 3,
+        ];
+
+        $used = DB::table('daily_usages')
+            ->where('user_id', $owner->id)
+            ->where('date', now('Africa/Lagos')->toDateString())
+            ->pluck('used', 'feature');
+
+        $usage = [];
+
+        foreach ($limits as $feature => $limit) {
+            $usage[$feature] = [
+                'limit' => $limit,
+                'left' => max(0, $limit - ($used[$feature] ?? 0)),
+            ];
+        }
+
+        return ['expired' => true, 'usage' => $usage];
+    }
+}

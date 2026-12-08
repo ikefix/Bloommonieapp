@@ -1,4 +1,4 @@
-@if($user->role !== 'superadmin' && $owner->plan_end && now()->greaterThan($owner->plan_end))
+<!-- @if($user->role !== 'superadmin' && $owner->plan_end && now()->greaterThan($owner->plan_end))
 
 <style>
     .expired-watermark {
@@ -37,4 +37,4 @@
     <span>Upgrade to get full access</span>
 </div>
 
-@endif
+@endif -->
