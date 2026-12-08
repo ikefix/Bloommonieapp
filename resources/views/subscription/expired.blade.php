@@ -95,7 +95,7 @@ p {
 
     <h1>Subscription Expired</h1>
 
-    <p>Your access has been paused. Renew your plan to continue using the system.</p>
+    <p>Renew for full access, or continue in free mode with a small daily limit.</p>
 
     <a href="/pricing" class="btn btn-primary">
         Renew Subscription
@@ -104,6 +104,15 @@ p {
     <a href="{{ url('/show-product-key') }}" class="btn btn-secondary">
         Enter Product Key
     </a>
+
+    @auth
+        <form method="POST" action="{{ route('free.mode') }}">
+            @csrf
+            <button type="submit" class="btn btn-secondary" style="width:100%; border:none; cursor:pointer;">
+                Continue in Free Mode (daily limit)
+            </button>
+        </form>
+    @endauth
 
     <!-- Logout -->
     <form method="POST" action="{{ route('logout') }}" style="margin-top:10px;">

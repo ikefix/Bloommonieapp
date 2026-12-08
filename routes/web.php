@@ -50,6 +50,11 @@ Route::get('/admin/plan', [PlanController::class, 'index'])->name('plans.index')
 Route::get('/subscription-expired', function () {
     return view('subscription.expired');
 });
+Route::post('/free-mode', function () {
+    session(['free_mode' => now('Africa/Lagos')->toDateString()]);
+
+    return redirect('/home');
+})->middleware('auth')->name('free.mode');
 Route::get('/invoice/share/{invoice}', [InvoiceController::class, 'share'])->name('invoice.share')->middleware('signed');
 
 /*

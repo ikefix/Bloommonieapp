@@ -27,6 +27,14 @@ class CheckSubscription
             return $next($request);
         }
 
+        $today = now('Africa/Lagos')->toDateString();
+
+        // expired and free mode not activated: show the expired page
+        if ($request->hasSession() && !$request->is('api/*')
+            && session('free_mode') !== $today) {
+            return $this->deny($request, 'Your plan has expired. Activate free mode or renew.');
+        }
+
         // EXPIRED: no parameter means fully locked
         if (!$feature) {
             return $this->deny($request, 'Your plan has expired. Please renew on the website to continue.');
@@ -45,7 +53,7 @@ class CheckSubscription
         $key = [
             'user_id' => $owner->id,
             'feature' => $feature,
-            'date' => now('Africa/Lagos')->toDateString(),
+            'date' => $today,
         ];
 
         DB::table('daily_usages')->insertOrIgnore($key);
