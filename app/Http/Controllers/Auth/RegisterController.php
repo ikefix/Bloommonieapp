@@ -142,11 +142,11 @@ class RegisterController extends Controller
             // Free Trial
             'plan' => 'free_trial',
 
-            'plan_duration' => '3_days',
+            'plan_duration' => '14_days',
 
             'plan_start' => $now,
 
-            'plan_end' => $now->copy()->addDays(3),
+            'plan_end' => $now->copy()->addDays(14),
 
             'is_activated' => true,
 
